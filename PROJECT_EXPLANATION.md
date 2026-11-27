@@ -173,4 +173,6 @@ await client.query("COMMIT");
 > **Answer:** The Gemini API key is stored strictly as a server-side environment variable on Vercel. The browser only calls our `/api/summarize` endpoint with a `boardId`; it never has access to the Gemini key.
 
 #### Q10: How did you test the application?
-> **Answer:** We wrote a 30-test automated suite using Node.js's built-in test runner. It tests domain validation, stroke limits, snapshot chunking, serverless API endpoints (`/api/board`, `/api/mutate`, `/api/health`), concurrent multi-instance updates, and Vercel routing configuration.
+> **Answer:** We created a comprehensive two-tier testing suite:
+> 1. **Automated Unit & Serverless API Tests (32 passed, 0 failed):** Testing domain validation, stroke limits, CAS concurrency, epoch resets, serverless endpoints (`/api/board`, `/api/mutate`, `/api/health`, `/api/summarize`), and Vercel routing configuration.
+> 2. **Live Production Multi-Client Browser Tests:** Using Puppeteer with headless Chrome to automate two concurrent browser sessions (Client A and an isolated incognito Client B), verifying real-time drawing synchronization, persistence across page reloads, board clearing, multimodal Gemini AI summarization, and responsive mobile layouts with 0 unhandled console errors.

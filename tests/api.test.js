@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import healthHandler from "../api/health.js";
 import boardHandler from "../api/board.js";
 import mutateHandler from "../api/mutate.js";
+import summarizeHandler from "../api/summarize.js";
 
 function mockReqRes({ method = "GET", query = {}, body = null } = {}) {
   const headers = {};
@@ -179,4 +180,24 @@ test("api endpoints enforce HTTP methods, error structures, and request IDs", as
   assert.equal(invalidId.getStatus(), 400);
   assert.ok(invalidId.getBody().requestId);
   assert.match(invalidId.getBody().error, /Board ID must contain/);
+
+  // Method 405 on summarize
+  const getSummarize = mockReqRes({ method: "GET" });
+  await summarizeHandler(getSummarize.req, getSummarize.res);
+  assert.equal(getSummarize.getStatus(), 405);
+});
+
+test("api/summarize rejects empty boards with 400 and structured error", async () => {
+  const boardId = `empty-board-${Date.now()}`;
+  const init = mockReqRes({ method: "GET", query: { boardId } });
+  await boardHandler(init.req, init.res);
+
+  const sumReq = mockReqRes({
+    method: "POST",
+    body: { boardId },
+  });
+  await summarizeHandler(sumReq.req, sumReq.res);
+  assert.equal(sumReq.getStatus(), 400);
+  assert.match(sumReq.getBody().error, /Add something to the board/);
+  assert.ok(sumReq.getBody().requestId);
 });

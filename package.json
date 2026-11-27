@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "prettier": "^3.10.1",
+    "puppeteer-core": "^25.19.0",
     "yaml": "^2.8.0"
   },
   "engines": {

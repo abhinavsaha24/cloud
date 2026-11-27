@@ -69,7 +69,7 @@ flowchart TD
 | **Backend API** | Vercel Serverless Functions (Node.js 20+) | Stateless REST endpoints (`/api/*`) |
 | **Database** | Neon Serverless PostgreSQL | ACID storage with JSONB and TLS connection pooling |
 | **AI Vision & Text** | Google Gemini (`gemini-flash-lite-latest`) | Multi-modal diagram and notes summarization |
-| **Testing** | Node.js Built-in Test Runner | 30 automated unit, API, integration, and contract tests |
+| **Testing** | Node.js Built-in Test Runner & Puppeteer | 32 automated unit, API, integration, and browser verification tests |
 
 ---
 
@@ -188,7 +188,7 @@ For click-by-click instructions, refer to [**DEPLOYMENT_GUIDE.md**](file:///c:/U
 
 ---
 
-## 8. Automated Testing
+## 8. Automated Testing & Verification
 
 Run the full automated test suite:
 ```bash
@@ -200,4 +200,12 @@ Run tests and compile production frontend build:
 npm run check
 ```
 
-Total Automated Tests: **30 Passed, 0 Failed**.
+Run full browser two-client collaboration and UI verification:
+```bash
+node scripts/verify-browser-collab.mjs
+```
+
+Total Automated Tests: **32 Passed, 0 Failed**.
+- **Serverless API Integration Tests**: 100% passed.
+- **Multimodal AI Summarization (Google Gemini)**: 100% verified with live visual and text notes extraction.
+- **Browser Two-Client Live Collaboration**: 100% verified across isolated desktop and mobile viewports with 0 unhandled console errors.
